@@ -1,0 +1,53 @@
+=== 002-env-gcc.log ===
+COMMAND: ['g++', '--version']
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=0.152
+
+=== 003-env-cmake.log ===
+COMMAND: ['/home/liukang/linux-file-transfer/.tools/cmake-linux/cmake/data/bin/cmake', '--version']
+cmake version 3.30.5
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=0.336
+
+=== 004-env-gdb.log ===
+COMMAND: ['gdb', '--version']
+GNU gdb (Ubuntu 12.1-0ubuntu1~22.04.2) 12.1
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=3.227
+
+=== 005-configure.log ===
+COMMAND: ['/home/liukang/linux-file-transfer/.tools/cmake-linux/cmake/data/bin/cmake', '-S', '/home/liukang/linux-file-transfer', '-B', '/home/liukang/linux-file-transfer/build-linux-debug', '-DCMAKE_BUILD_TYPE=Debug', '-DLFT_BUILD_STAGES=ON']
+-- Configuring done (0.8s)
+-- Generating done (0.9s)
+-- Build files have been written to: /home/liukang/linux-file-transfer/build-linux-debug
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=1.792
+
+=== 012-san-configure.log ===
+COMMAND: ['/home/liukang/linux-file-transfer/.tools/cmake-linux/cmake/data/bin/cmake', '-S', '/home/liukang/linux-file-transfer', '-B', '/home/liukang/linux-file-transfer/build-linux-sanitize', '-DCMAKE_BUILD_TYPE=Debug', '-DLFT_ENABLE_SANITIZERS=ON']
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter
+-- Configuring done (3.8s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/liukang/linux-file-transfer/build-linux-sanitize
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=4.245

@@ -1,0 +1,35 @@
+Breakpoint 1 at 0x13363: file /home/liukang/linux-file-transfer/src/thread_pool.cpp, line 45.
+Breakpoint 2 at 0x10e12: file /home/liukang/linux-file-transfer/src/connection.cpp, line 126.
+Breakpoint 3 at 0x1021f: file /home/liukang/linux-file-transfer/src/connection.cpp, line 60.
+Breakpoint 4 at 0x183d7: file /home/liukang/linux-file-transfer/src/storage.cpp, line 206.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+READY port=44749 mode=thread-pool
+[Switching to Thread 0x7ffff6ffe640 (LWP 6423)]
+LFT_REAL_BREAKPOINT_pool
+#0  lft::ThreadPool::work (this=0x555555598180) at /home/liukang/linux-file-transfer/src/thread_pool.cpp:45
+#1  0x0000555555566e15 in operator() (__closure=0x555555598618) at /home/liukang/linux-file-transfer/src/thread_pool.cpp:12
+#2  0x0000555555567bf4 in std::__invoke_impl<void, lft::ThreadPool::ThreadPool(std::size_t, std::size_t)::<lambda()> >(std::__invoke_other, struct {...} &&) (__f=...) at /usr/include/c++/11/bits/invoke.h:61
+LFT_REAL_BREAKPOINT_turn
+#0  lft::Connection::run_turn (this=0x555555599780, events=8193) at /home/liukang/linux-file-transfer/src/connection.cpp:126
+#1  0x000055555555bfa4 in lft::(anonymous namespace)::Server::process (this=0x7fffffffdfa0, connection=std::shared_ptr<lft::Connection> (use count 2, weak count 0) = {...}, events=8193) at /home/liukang/linux-file-transfer/src/server.cpp:232
+#2  0x000055555555ba6d in operator() (__closure=0x5555555998a0) at /home/liukang/linux-file-transfer/src/server.cpp:189
+LFT_REAL_BREAKPOINT_handle
+#0  lft::Connection::handle (this=0x5555555999a0, frame=...) at /home/liukang/linux-file-transfer/src/connection.cpp:60
+#1  0x0000555555565551 in lft::Connection::run_turn (this=0x5555555999a0, events=1) at /home/liukang/linux-file-transfer/src/connection.cpp:193
+#2  0x000055555555bfa4 in lft::(anonymous namespace)::Server::process (this=0x7fffffffdfa0, connection=std::shared_ptr<lft::Connection> (use count 2, weak count 0) = {...}, events=1) at /home/liukang/linux-file-transfer/src/server.cpp:232
+LFT_REAL_BREAKPOINT_commit
+#0  lft::TempFile::commit (this=0x7ffff0000d60) at /home/liukang/linux-file-transfer/src/storage.cpp:206
+#1  0x00005555555647fd in lft::Connection::handle (this=0x5555555999a0, frame=...) at /home/liukang/linux-file-transfer/src/connection.cpp:103
+#2  0x0000555555565551 in lft::Connection::run_turn (this=0x5555555999a0, events=1) at /home/liukang/linux-file-transfer/src/connection.cpp:193
+Uploaded gdb.bin (16 bytes)
+stats accepted=3 tasks=7 queue_rejected=0 send_eagain=0 recv_eagain=3 short_sends=0
+[Inferior 1 (process 6413) exited normally]
+
+RECEIVED_PROCESS_RESULT:
+{
+  "phase": "gdb",
+  "exit_code": 0,
+  "project": "/home/liukang/linux-file-transfer",
+  "platform": "Linux-6.8.0-111-generic-x86_64-with-glibc2.35"
+}

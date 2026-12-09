@@ -1,0 +1,29 @@
+COMMAND: ['/usr/bin/python3', 'tests/resource_probe.py', '--server', '/home/liukang/linux-file-transfer/build-linux-debug/server', '--client', '/home/liukang/linux-file-transfer/build-linux-debug/client', '--size-mib', '128']
+Fixture: 128 MiB; SHA256=a626d17da2e502f5b4b8e3ebd23f0bf9daef6255688d8e0bb482b3ae3794a682
+Verified upload, delayed-reader raw DATA + FINISH byte count/hash, and CLI download.
+Sampling: Linux /proc/6396/status VmRSS and /proc/6396/fd
+Baseline VmRSS: min=3.879 median=3.879 max=3.879 MiB (n=8)
+Observed VmRSS: min=3.879 median=4.625 max=4.785 MiB (n=1861)
+After upload VmRSS: min=4.250 median=4.250 max=4.250 MiB (n=8)
+After download VmRSS: min=4.750 median=4.750 max=4.750 MiB (n=8)
+Baseline FDs: min=7.000 median=7.000 max=7.000 (n=8)
+Observed FDs (active connections included): min=7.000 median=9.000 max=10.000 (n=1861)
+Connection rounds: 3; each has 40 completed LISTs + 12 aborted connections
+(10 partial-header closes + 2 mid-upload closes); temporary cleanup precedes settled samples.
+FDs after 40 completed + 12 aborted connections: min=7.000 median=7.000 max=7.000 (n=8)
+FDs after 80 completed + 24 aborted connections: min=7.000 median=7.000 max=7.000 (n=8)
+FDs after 120 completed + 36 aborted connections: min=7.000 median=7.000 max=7.000 (n=8)
+Measured peak RSS - median baseline: 0.906 MiB; allowed <32 MiB
+Settled final FD maximum - baseline median: 0; allowed <=8
+Not a rigorous benchmark: RSS includes allocator/thread-stack/page residency effects;
+25 ms sampling may miss peaks. A single-size run cannot prove asymptotic scaling.
+The <32 MiB sanity bound tolerates fixed overhead; compare 8/64/128 MiB runs
+to investigate growth. Small fixtures alone cannot establish bounded-memory streaming.
+PASS resource sanity checks (no throughput claim)
+send statistics: {'send_eagain': 3884, 'short_sends': 4081}
+COVERAGE CONFIRMED: measured nonzero EAGAIN and short sends
+--- server stderr (last 4000 characters) ---
+stats accepted=166 tasks=5095 queue_rejected=0 send_eagain=3884 recv_eagain=2226 short_sends=4081
+
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=60.308

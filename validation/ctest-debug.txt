@@ -1,0 +1,25 @@
+COMMAND: ['/home/liukang/linux-file-transfer/.tools/cmake-linux/cmake/data/bin/ctest', '--test-dir', '/home/liukang/linux-file-transfer/build-linux-debug', '--output-on-failure']
+Internal ctest changing into directory: /home/liukang/linux-file-transfer/build-linux-debug
+Test project /home/liukang/linux-file-transfer/build-linux-debug
+    Start 1: protocol_buffers
+1/8 Test #1: protocol_buffers .................   Passed    0.11 sec
+    Start 2: raii
+2/8 Test #2: raii .............................   Passed    0.04 sec
+    Start 3: storage
+3/8 Test #3: storage ..........................   Passed    3.58 sec
+    Start 4: thread_pool
+4/8 Test #4: thread_pool ......................   Passed    0.04 sec
+    Start 5: connection
+5/8 Test #5: connection .......................   Passed    0.08 sec
+    Start 6: integration_helpers
+6/8 Test #6: integration_helpers ..............   Passed    1.18 sec
+    Start 7: integration
+7/8 Test #7: integration ......................   Passed    4.43 sec
+    Start 8: client_adversarial
+8/8 Test #8: client_adversarial ...............   Passed    0.44 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   9.93 sec
+
+ACTUAL_EXIT=0 ELAPSED_SECONDS=9.986
